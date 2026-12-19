@@ -2,10 +2,10 @@
 Contributors: wppluginfactory, schmeitzm
 Donate link: https://wppluginfactory.nl/
 Tags: reservations, booking, calendar, appointments, ical
-Requires at least: 6.2
-Tested up to: 6.9
-Requires PHP: 7.4
-Stable tag: 2.7.2
+Requires at least: 7.1
+Requires PHP: 8.4
+Stable tag: 2.8.3
+Tested up to: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -168,8 +168,8 @@ Both libraries are bundled locally and no external CDN requests are made.
 
 ### Minimum Requirements
 
-* WordPress 6.2 or higher
-* PHP 7.4 or higher
+* WordPress 7.1 or higher
+* PHP 8.4 or higher
 * MySQL 5.6 or higher / MariaDB 10.1 or higher
 
 ## Frequently Asked Questions
@@ -262,6 +262,27 @@ Under **Reservations > Settings > Cancellation**, you can:
 8. Mobile responsive list view
 
 ## Changelog
+
+### 2.8.3
+* Controleer de beschikbaarheid per datum voordat je een reeks vastlegt. Verplaats bezette momenten of sla ze over.
+* Bij annuleren zie je hoeveel afspraken je keuze raakt.
+* Bekijk de positie van elke afspraak in de reeks en bewerk of annuleer een afspraak direct vanuit het overzicht.
+* De formulieren en vensters voor reeksen zijn vernieuwd.
+* Beheerders kunnen reekswijzigingen in het activiteitenlog volgen en de releasenotes via het dashboard teruglezen.
+
+### 2.8.2
+* Je ziet nu alle wijzigingen sinds het begin van de huidige versiereeks, met de nieuwste versie bovenaan.
+
+### 2.8.1
+* Bij annuleren kun je nu kiezen voor alleen deze afspraak, deze en alle volgende afspraken of alle toekomstige afspraken in de reeks.
+* Met ‘Deze en alle volgende afspraken’ blijven eerdere afspraken behouden, ook als ze nog moeten plaatsvinden.
+
+### 2.8.0
+* Plan terugkerende afspraken tot zes maanden vooruit. Kies een interval en een aantal afspraken of einddatum.
+* Verplaats één afspraak los van de reeks of wijzig meerdere toekomstige afspraken tegelijk.
+* Bekijk de hele reeks via het herhalingsicoon in de agenda of het reserveringsoverzicht.
+* Kies bij een bezet moment of je de afspraak wilt overslaan of verplaatsen.
+* Je kunt deze melding een dag uitstellen of verbergen tot de volgende versie.
 
 ### 2.7.2
 * Fixed: Capaciteitsberekening voor gedeelde tijdsloten gebruikt nu piek gelijktijdige bezetting in plaats van optelsom over overlappende periodes
@@ -433,6 +454,9 @@ Under **Reservations > Settings > Cancellation**, you can:
 * Initial release
 
 ## Upgrade Notice
+
+### 2.8.0
+Controleer voor het bijwerken of de site minimaal WordPress 7.1 en PHP 8.4 gebruikt.
 
 ### 2.7.2
 Fix voor capaciteit in gedeelde tijdsloten: tussenslots tonen nu het juiste aantal vrije plekken.
