@@ -4,7 +4,7 @@ Donate link: https://wppluginfactory.nl/
 Tags: reservations, booking, calendar, appointments, ical
 Requires at least: 7.1
 Requires PHP: 8.4
-Stable tag: 2.9.1
+Stable tag: 2.9.2
 Tested up to: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -41,7 +41,7 @@ Whether you manage meeting rooms, sports courts, equipment, desks, or any other 
 ### Monthly visit emails (Full)
 
 1. As a site administrator, open **Reports → Maandelijks bezoekoverzicht**. Automatic delivery is enabled by default and uses the WordPress administration email address.
-2. Enter one or more authorized recipients, separated by commas or line breaks, and save. Each receives a separate email with totals per user and a chronological table showing the date, start and end times, name, user ID and guest count for each visit.
+2. Enter one or more authorized recipients, separated by commas or line breaks, and save. Each receives a separate email with totals per user and a chronological table showing the reservation number, date, start and end times, name, user ID and guest count for each visit.
 3. On the first day of each month, WP-Cron sends the previous month's report from 08:00 in the site timezone. On low-traffic sites, delivery may wait until the next site visit.
 4. To send a report immediately, select the current month or an earlier month and click **Nu versturen naar opgeslagen ontvangers**. Save any recipient changes first. Manual sending also works when automatic delivery is off.
 
@@ -286,6 +286,9 @@ Under **Reservations > Settings > Cancellation**, you can:
 8. Mobile responsive list view
 
 ## Changelog
+
+### 2.9.2
+* De eerste kolom van de afsprakentabel in de maandmail toont nu hetzelfde reserveringsnummer als het beheeroverzicht.
 
 ### 2.9.1
 * De maandmail bevat naast de totalen per gebruiker een aparte tabel met datum, begin- en eindtijd, gebruiker en aantal gasten per afspraak.
