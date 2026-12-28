@@ -4,7 +4,7 @@ Donate link: https://wppluginfactory.nl/
 Tags: reservations, booking, calendar, appointments, ical
 Requires at least: 7.1
 Requires PHP: 8.4
-Stable tag: 2.8.3
+Stable tag: 2.9.0
 Tested up to: 7.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -262,6 +262,10 @@ Under **Reservations > Settings > Cancellation**, you can:
 8. Mobile responsive list view
 
 ## Changelog
+
+### 2.9.0
+* Added monthly visit reports under Reports. Administrators can configure recipients and send any current or past month manually. WP-Cron sends the previous month on the first by default to the site administrator.
+* Each finished, confirmed reservation counts once in its start month. Guest totals are separate. Attendance is not verified.
 
 ### 2.8.3
 * Controleer de beschikbaarheid per datum voordat je een reeks vastlegt. Verplaats bezette momenten of sla ze over.
