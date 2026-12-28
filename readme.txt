@@ -1,4 +1,4 @@
-﻿=== WP Plugin Factory Reservation System ===
+=== WP Plugin Factory Reservation System ===
 Contributors: wppluginfactory, schmeitzm
 Donate link: https://wppluginfactory.nl/
 Tags: reservations, booking, calendar, appointments, ical
@@ -13,11 +13,15 @@ A complete reservation and booking system with an interactive calendar, iCal int
 
 == Description ==
 
-Simple Reservation System is a fully-featured reservation and booking plugin for WordPress. It allows your visitors to create, manage, and track reservations through an intuitive, responsive calendar interface powered by FullCalendar.
+WP Plugin Factory Reservation System lets visitors book resources, manage recurring reservations and track their bookings in a responsive WordPress calendar.
 
 Whether you manage meeting rooms, sports courts, equipment, desks, or any other bookable resource — this plugin gives you and your users everything needed to handle reservations efficiently.
 
 = Key Features =
+
+* **Recurring reservations** — Schedule appointments up to six months ahead. Check each date for conflicts and move or skip unavailable slots.
+* **Monthly visit emails (Full)** — Send the previous month's totals automatically or choose a month for an immediate report.
+* **Resource access (Full)** — Open bookings to everyone, hide a resource from unauthorized users, or let everyone see it while limiting bookings to selected users.
 
 * **Interactive Calendar** — Powered by FullCalendar 6 with month, week, day, and list views
 * **Resource Management** — Create unlimited resources (rooms, equipment, vehicles, etc.) with name, description, capacity, and color
@@ -34,30 +38,47 @@ Whether you manage meeting rooms, sports courts, equipment, desks, or any other 
 * **Multilingual** — Ships with Dutch (NL), English (US), German (DE), and French (FR) translations
 * **Developer Friendly** — Action hooks for reservation created, updated, and deleted events
 
+= Monthly visit emails (Full) =
+
+1. As a site administrator, open **Reports → Maandelijks bezoekoverzicht**. Automatic delivery is enabled by default and uses the WordPress administration email address.
+2. Enter one or more authorized recipients, separated by commas or line breaks, and save. Each receives a separate email containing names, user IDs, visit counts and guest totals.
+3. On the first day of each month, WP-Cron sends the previous month's report from 08:00 in the site timezone. On low-traffic sites, delivery may wait until the next site visit.
+4. To send a report immediately, select the current month or an earlier month and click **Nu versturen naar opgeslagen ontvangers**. Save any recipient changes first. Manual sending also works when automatic delivery is off.
+
+The email covers all resources and users, regardless of the dashboard filters. Each confirmed reservation that has ended counts as one visit in the month it started. Each occurrence of a recurring booking counts separately. Pending and cancelled bookings are excluded. The report estimates visits from bookings and does not verify attendance.
+
+= Managing recurring reservations =
+
+Choose a repeat interval and either an end date or a number of occurrences. Review availability before saving. Open the series from the repeat icon in the calendar or reservation list to see each appointment's position and edit individual dates.
+
+When cancelling, review the number of affected appointments. You can cancel one appointment, the selected appointment and those after it, or all future appointments. The second option preserves earlier appointments even if they are still in the future.
+
 = Available Shortcodes =
 
 * `[wppluginfactory_calendar]` — Display the interactive reservation calendar
 * `[wppluginfactory_calendar resource="3"]` — Calendar filtered to a specific resource
 * `[wppluginfactory_reservation_form]` — Standalone reservation form with date/time picker
 * `[wppluginfactory_reservation_form resource="3"]` — Reservation form pre-filtered to a resource
-* `[wppluginfactory_my_reservations]` — Logged-in user's reservation overview with edit and cancel options
+* `[wppluginfactory_my_reservations]` — Opens on the current month. Navigate by month and year, inspect a series, edit or cancel bookings.
 * `[wppluginfactory_login]` — AJAX login form (no page reload)
 * `[wppluginfactory_register]` — AJAX registration form with first name, last name, phone, and password
 * `[wppluginfactory_profile]` — User profile editor with iCal feed URL and copy button
 
 = Admin Pages =
 
-* **Dashboard** — At-a-glance statistics, calendar preview, recent reservations, shortcode reference, admin iCal feed URL
+* **Activity log** — Review changes to recurring reservations.
+
+* **Dashboard** — Statistics, calendar preview, recent reservations, shortcode reference, admin iCal feed URL and release notes for the current version series
 * **All Reservations** — Searchable, filterable list of all reservations with inline editing and creation
 * **Resources** — Create, edit, and delete resources with capacity and color settings
 * **Calendar** — Full calendar view with iCal import and export
-* **Reports** — Visual reports with date range, resource, and user filters
+* **Reports** — Filter charts by date, resource and user. Administrators can also configure monthly emails and send reports on demand.
 * **Settings** — All plugin configuration options
 * **License** — License activation, verification, trial request, and upgrade
 
 = License Tiers =
 
-Simple Reservation System is available in two license tiers:
+WP Plugin Factory Reservation System is available in two license tiers:
 
 **Lite** — Perfect for small businesses with basic booking needs:
 
@@ -74,7 +95,7 @@ Simple Reservation System is available in two license tiers:
 * Unlimited reservations
 * Unlimited resources
 * Full email notifications with .ics attachments
-* Reports & statistics dashboards
+* Reports, statistics dashboards and monthly visit emails
 * iCal import/export feeds
 * Priority support
 
@@ -103,7 +124,10 @@ The plugin registers a comprehensive REST API under the `wppluginfactory/v1` nam
 * `GET /wppluginfactory/v1/reservations/{id}` — Get a single reservation
 * `PUT /wppluginfactory/v1/reservations/{id}` — Update own reservation
 * `DELETE /wppluginfactory/v1/reservations/{id}` — Delete own reservation
-* `GET /wppluginfactory/v1/my-reservations` — Current user's reservations
+* `GET /wppluginfactory/v1/my-reservations` — Current user's reservations (month and year default to the current month and year)
+* `GET /wppluginfactory/v1/series/{id}` — View the series for a reservation
+* `POST /wppluginfactory/v1/series/{id}/retry` — Retry a failed series notification
+* `POST /wppluginfactory/v1/release-notes` — Postpone or dismiss the release notes
 
 **Admin (requires `wppluginfactory_manage_reservations` capability):**
 
@@ -458,6 +482,9 @@ Under **Reservations > Settings > Cancellation**, you can:
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.9.0 =
+Controleer na de update bij Rapportage de ontvangers van het maandelijkse bezoekoverzicht. Standaard ontvangt het WordPress-beheeradres dit rapport op de eerste van de maand bij een Full-licentie.
 
 = 2.8.0 =
 Controleer voor het bijwerken of de site minimaal WordPress 7.1 en PHP 8.4 gebruikt.
